@@ -112,12 +112,12 @@ class Landing extends React.Component {
                       <Row lg="2">
                         <Col className="mb-5 mb-md-5" md="6">
                           <h7 className="display-3 text-white" style={{ fontSize: '2.00rem' }}>
-                            Right Angle Technologies: Enterprise-Grade Software and SI Solutions.
+                            Right Angle Technologies: Enterprise-Grade Software and AI Solutions.
                             {/* <span>— Featuring Practical, Ready-to-Use Examples</span> */}
                           </h7>
 
                           <p className="lead text-white">
-                            Architect, build, and scale high-performance digital platforms that drive business transformation. Our full-stack expertise delivers custom web, mobile, and (Super Intellgence) SI-powered applications with measurable ROI.
+                            Architect, build, and scale high-performance digital platforms that drive business transformation. Our full-stack expertise delivers custom web, mobile, and (Super Intellgence) AI-powered applications with measurable ROI.
                           </p>
                           <div className="btn-wrapper">
                             {/* <Button
@@ -220,7 +220,7 @@ class Landing extends React.Component {
       <img
         alt="AI"
         className="img-fluid floating"
-        src={require("assets/img/si.jpg")}
+        src={require("assets/img/AI.jpg")}
       />
     </Col>
 
