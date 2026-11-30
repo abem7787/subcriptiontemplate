@@ -277,7 +277,7 @@ class Landing extends React.Component {
             <div className="card-body">
               <div className="d-flex justify-content-between align-items-center mb-2">
                 <h5 className="card-title">
-                  Bespoke S.I Voice Models, CRM, Review & Support
+                  Bespoke A.I. Voice Models, CRM, Review & Support
                 </h5>
                 <span className="badge badge-warning p-2">$15,000+</span>
               </div>
