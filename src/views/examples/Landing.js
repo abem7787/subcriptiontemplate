@@ -117,7 +117,7 @@ class Landing extends React.Component {
                           </h7>
 
                           <p className="lead text-white">
-                            Architect, build, and scale high-performance digital platforms that drive business transformation. Our full-stack expertise delivers custom web, mobile, and (Super Intellgence) AI-powered applications with measurable ROI.
+                            Architect, build, and scale high-performance digital platforms that drive business transformation. Our full-stack expertise delivers custom web, mobile, and A.I.-powered applications with measurable ROI.
                           </p>
                           <div className="btn-wrapper">
                             {/* <Button
