@@ -30,6 +30,9 @@ import CardsFooter from "components/Footers/CardsFooter.js";
 
 // index page sections
 import Download from "../IndexSections/Download.js";
+import Products from "../IndexSections/Products.js";
+import WhatsAppButton from "components/WhatsAppButton.js";
+import { whatsappLink } from "config/contact";
 
 class Landing extends React.Component {
   state = {
@@ -41,6 +44,13 @@ class Landing extends React.Component {
     document.documentElement.scrollTop = 0;
     document.scrollingElement.scrollTop = 0;
     this.refs.main.scrollTop = 0;
+
+    if (window.location.hash === "#products") {
+      const productsSection = document.getElementById("products");
+      if (productsSection) {
+        productsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
   }
 
   handleSendMessage = async () => {
@@ -148,6 +158,23 @@ class Landing extends React.Component {
                               </span>
                             </Button>
 
+                            <Button
+                              className="btn-icon ml-2"
+                              color="success"
+                              href={whatsappLink(
+                                "Hello Right Angle Tech, I would like to order or request a quote."
+                              )}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              <span className="btn-inner--icon">
+                                <i className="fa fa-whatsapp mr-2" />
+                              </span>
+                              <span className="nav-link-inner--text ml-1">
+                                Order on WhatsApp
+                              </span>
+                            </Button>
+
 
 
                             {/* <Button
@@ -210,6 +237,8 @@ class Landing extends React.Component {
             </section>
 
           </div>
+
+          <Products />
 
           <section className="section section-lg">
                  <Container>
@@ -681,6 +710,7 @@ class Landing extends React.Component {
           </section>
           <Download />
         </main>
+        <WhatsAppButton />
         {/* <CardsFooter /> */}
       </>
     );

@@ -13,6 +13,7 @@ import {
 } from "reactstrap";
 import DemoNavbar from "components/Navbars/DemoNavbar.js";
 import CardsFooter from "components/Footers/CardsFooter.js";
+import WhatsAppButton from "components/WhatsAppButton.js";
 
 const articles = [
   {
@@ -198,6 +199,7 @@ const ArticlePage = () => {
         </Container>
       </main>
       <CardsFooter />
+      <WhatsAppButton />
     </>
   );
 };

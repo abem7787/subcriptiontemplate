@@ -6,6 +6,7 @@ import { Button, Card, Container, Row, Col } from "reactstrap";
 // core components
 import DemoNavbar from "components/Navbars/DemoNavbar.js";
 import SimpleFooter from "components/Footers/SimpleFooter.js";
+import WhatsAppButton from "components/WhatsAppButton.js";
 
 class Profile extends React.Component {
   componentDidMount() {
@@ -144,6 +145,7 @@ class Profile extends React.Component {
           </section>
         </main>
         <SimpleFooter />
+        <WhatsAppButton />
       </>
     );
   }

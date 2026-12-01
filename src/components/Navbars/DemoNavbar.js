@@ -13,6 +13,7 @@ import {
   Col,
 } from "reactstrap";
 import image from "../../assets/img/brand/rightangletech.png"
+import { whatsappLink } from "../../config/contact";
 
 class DemoNavbar extends React.Component {
   componentDidMount() {
@@ -77,6 +78,21 @@ class DemoNavbar extends React.Component {
                 <Nav className="align-items-lg-center ml-lg-auto" navbar>
                   <NavItem className="d-none d-lg-block ml-lg-4">
                     <Button
+                      className="btn-icon mr-2"
+                      color="success"
+                      href={whatsappLink(
+                        "Hello Right Angle Tech, I would like to place an order."
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span className="btn-inner--icon">
+                        <i className="fa fa-whatsapp mr-2" />
+                      </span>
+                      <span className="nav-link-inner--text ml-1">WhatsApp</span>
+                    </Button>
+
+                    <Button
                       className="btn-neutral btn-icon mr-2"
                       color="default"
                       href="tel:+13478155674"
@@ -98,6 +114,27 @@ class DemoNavbar extends React.Component {
                       <span className="nav-link-inner--text ml-1">Email</span>
                     </Button>
 
+                    <Button
+                      className="btn-neutral btn-icon mr-2"
+                      color="primary"
+                      href="/#products"
+                      onClick={(e) => {
+                        const productsSection =
+                          document.getElementById("products");
+                        if (productsSection) {
+                          e.preventDefault();
+                          productsSection.scrollIntoView({
+                            behavior: "smooth",
+                            block: "start",
+                          });
+                        }
+                      }}
+                    >
+                      <span className="btn-inner--icon">
+                        <i className="fa fa-cube mr-2" />
+                      </span>
+                      <span className="nav-link-inner--text ml-1">Products</span>
+                    </Button>
                     <Button
                       className="btn-neutral btn-icon"
                       color="primary"

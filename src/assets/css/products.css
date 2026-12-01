@@ -1,0 +1,354 @@
+.rat-products-section {
+  background: #f7f8fc;
+  scroll-margin-top: 96px;
+}
+
+.rat-products-eyebrow {
+  display: inline-block;
+  margin-bottom: 0.85rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(94, 114, 228, 0.12);
+  color: #4c5bd4;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.rat-products-title {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.rat-trust-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0.5rem 0.75rem 0;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(50, 50, 93, 0.08);
+  color: #32325d;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.rat-trust-pill i {
+  color: #2dce89;
+}
+
+.rat-product-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid #e9ecef;
+  border-radius: 1.15rem;
+  background: #fff;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.rat-product-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(94, 114, 228, 0.35);
+  box-shadow: 0 1.5rem 3rem rgba(50, 50, 93, 0.14);
+}
+
+.rat-product-accent {
+  height: 5px;
+  width: 100%;
+}
+
+.rat-product-media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 210px;
+  padding: 1.25rem;
+  background: linear-gradient(135deg, #f7f9ff 0%, #edf1fb 100%);
+  overflow: hidden;
+}
+
+.rat-product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.35s ease;
+}
+
+.rat-product-card:hover .rat-product-image {
+  transform: scale(1.05);
+}
+
+.rat-product-category {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  padding: 0.35rem 0.75rem;
+  background: #fff !important;
+  color: #5e72e4 !important;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 6px 16px rgba(50, 50, 93, 0.14);
+}
+
+.rat-product-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.rat-product-name {
+  margin-bottom: 0.35rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #212529;
+}
+
+.rat-product-tagline {
+  margin-bottom: 0.9rem;
+  color: #5e72e4;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.rat-product-description {
+  min-height: 64px;
+  margin-bottom: 1rem;
+  color: #6b7280;
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+
+.rat-product-features {
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.rat-product-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin-bottom: 0.55rem;
+  color: #3a3f51;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.rat-product-features i {
+  margin-top: 0.2rem;
+  color: #2dce89;
+  font-size: 0.75rem;
+}
+
+.rat-product-price-wrap {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px dashed #e3e6ef;
+}
+
+.rat-product-price-note {
+  display: block;
+  margin-bottom: 0.1rem;
+  color: #8898aa;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rat-product-price {
+  margin-bottom: 1rem;
+  color: #212529;
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.rat-whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  width: 100%;
+  border: 1px solid #25d366 !important;
+  border-radius: 999px !important;
+  background: #25d366 !important;
+  color: #fff !important;
+  font-weight: 700 !important;
+  box-shadow: 0 10px 22px rgba(37, 211, 102, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.rat-whatsapp-btn:hover,
+.rat-whatsapp-btn:focus {
+  background: #1da851 !important;
+  border-color: #1da851 !important;
+  color: #fff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 26px rgba(37, 211, 102, 0.42);
+}
+
+.rat-whatsapp-btn i {
+  font-size: 1.15rem;
+}
+
+.rat-choose-panel {
+  padding: 2rem;
+  border-radius: 1.25rem;
+  background: linear-gradient(135deg, #172b4d 0%, #32325d 100%);
+  color: #fff;
+  box-shadow: 0 1.5rem 3rem rgba(23, 43, 77, 0.24);
+}
+
+.rat-choose-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  margin-bottom: 1.25rem;
+}
+
+.rat-choose-item:last-child {
+  margin-bottom: 0;
+}
+
+.rat-choose-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #2dcecc;
+  font-size: 1.05rem;
+  flex: 0 0 auto;
+}
+
+.rat-choose-item h5 {
+  margin-bottom: 0.25rem;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.rat-choose-item p {
+  margin-bottom: 0;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.rat-policy-card {
+  height: 100%;
+  padding: 1.5rem;
+  border: 1px solid #e9ecef;
+  border-radius: 1rem;
+  background: #fff;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.rat-policy-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 1rem 2rem rgba(50, 50, 93, 0.1);
+}
+
+.rat-policy-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 1rem;
+  border-radius: 12px;
+  background: rgba(94, 114, 228, 0.12);
+  color: #5e72e4;
+  font-size: 1.15rem;
+}
+
+.rat-policy-card h5 {
+  margin-bottom: 0.5rem;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #212529;
+}
+
+.rat-policy-card p {
+  margin-bottom: 0;
+  color: #6b7280;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.rat-policy-callout {
+  padding: 1.5rem;
+  border: 1px solid rgba(45, 206, 137, 0.25);
+  border-radius: 1rem;
+  background: rgba(45, 206, 137, 0.08);
+}
+
+.rat-policy-callout a {
+  color: #1da851;
+  font-weight: 700;
+}
+
+.rat-whatsapp-float {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1050;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.2rem;
+  border-radius: 999px;
+  background: #25d366;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 14px 34px rgba(37, 211, 102, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.rat-whatsapp-float:hover,
+.rat-whatsapp-float:focus {
+  background: #1da851;
+  color: #fff;
+  text-decoration: none;
+  transform: translateY(-3px);
+  box-shadow: 0 18px 38px rgba(37, 211, 102, 0.5);
+}
+
+.rat-whatsapp-float i {
+  font-size: 1.45rem;
+  line-height: 1;
+}
+
+@media (max-width: 575.98px) {
+  .rat-whatsapp-float {
+    right: 16px;
+    bottom: 16px;
+    padding: 0.95rem;
+    border-radius: 50%;
+  }
+
+  .rat-whatsapp-float span {
+    display: none;
+  }
+
+  .rat-product-description {
+    min-height: 0;
+  }
+}

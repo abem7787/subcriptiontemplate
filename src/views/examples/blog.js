@@ -24,6 +24,7 @@ import {
 // core components
 import DemoNavbar from "components/Navbars/DemoNavbar.js";
 import CardsFooter from "components/Footers/CardsFooter.js";
+import WhatsAppButton from "components/WhatsAppButton.js";
 
 class Blog extends React.Component {
   state = {
@@ -268,6 +269,7 @@ class Blog extends React.Component {
           </section>
         </main>
         <CardsFooter />
+        <WhatsAppButton />
       </>
     );
   }
