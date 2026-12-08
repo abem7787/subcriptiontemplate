@@ -1,5 +1,5 @@
-export const WHATSAPP_NUMBER = "18498154437";
-export const WHATSAPP_DISPLAY = "+1 (849) 815-4437";
+export const WHATSAPP_NUMBER = "13478155674";
+export const WHATSAPP_DISPLAY = "+1 (347) 815-5674";
 
 export const DEFAULT_WHATSAPP_MESSAGE =
   "Hello Right Angle Tech, I would like more information about your products and services.";
