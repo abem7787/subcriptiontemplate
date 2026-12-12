@@ -1,0 +1,16 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /login-page
+Disallow: /register-page
+Disallow: /profile-page
+Disallow: /dashboard
+Disallow: /billing-setup
+Disallow: /subscriptionplan
+Disallow: /SubscriptionConfirmation
+Disallow: /CheckoutPage
+Disallow: /ThankYou
+Disallow: /PaymentInfo
+Disallow: /subscription-edits
+
+Sitemap: https://rightangletechs.com/sitemap.xml

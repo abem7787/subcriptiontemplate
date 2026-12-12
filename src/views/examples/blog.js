@@ -25,72 +25,14 @@ import {
 import DemoNavbar from "components/Navbars/DemoNavbar.js";
 import CardsFooter from "components/Footers/CardsFooter.js";
 import WhatsAppButton from "components/WhatsAppButton.js";
+import { articles as articleData } from "data/articles";
 
 class Blog extends React.Component {
   state = {
-    articles: [
-          {
-        id: 1,
-        title: "Los Angeles Businesses Can Navigate California Labor Laws, and Operate Ethically",
-        excerpt: "",
-        category: "Software & Law",
-        date: "May 5, 26, 2025",
-          featured: true
-      },
-  
-      {
-        id: 2,
-        title: "Community-Based Crypto/Ecosystem ",
-        excerpt: "",
-        category: "Crypto & Web Development",
-        date: "April 12, 2025",
-          featured: true
-      },
-          {
-        id: 3,
-        title: "Advance Biomass purifcations: Smart App For Rapid Infrared Technology ",
-        excerpt: "Learn Existing ML Models with real science infrastructure.",
-        category: "ML & Science",
-        date: "May 15, 2025",
-        featured: true
-      },
-       
-    //   {
-    //     id: 3,
-    //     title: "Mobile App Performance Optimization",
-    //     excerpt: "Techniques to dramatically improve performance in cross-platform mobile applications.",
-    //     category: "Mobile Development",
-    //     date: "April 10, 2023"
-    //   },
-    //   {
-    //     id: 4,
-    //     title: "The Future of Generative AI in Business",
-    //     excerpt: "How generative AI is transforming content creation and business processes.",
-    //     category: "Artificial Intelligence",
-    //     date: "March 22, 2023"
-    //   },
-    //   {
-    //     id: 5,
-    //     title: "Microservices Architecture Patterns",
-    //     excerpt: "Essential patterns for designing robust microservices architectures.",
-    //     category: "Software Architecture",
-    //     date: "March 5, 2023"
-    //   },
-    //   {
-    //     id: 6,
-    //     title: "DevOps Best Practices for 2023",
-    //     excerpt: "Streamline your development pipeline with these modern DevOps techniques.",
-    //     category: "DevOps",
-    //     date: "February 18, 2023"
-    //   }
-    ],
+    articles: articleData,
     categories: [
       "All Posts",
-      "Artificial Intelligence",
-      "Web Development",
-      "Mobile Development",
-      "Software Architecture",
-      "DevOps"
+      ...Array.from(new Set(articleData.map((article) => article.category))),
     ],
     activeCategory: "All Posts",
     searchQuery: ""
@@ -116,7 +58,7 @@ class Blog extends React.Component {
     return articles.filter(article => {
       const matchesCategory = activeCategory === "All Posts" || article.category === activeCategory;
       const matchesSearch = article.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                            article.excerpt.toLowerCase().includes(searchQuery.toLowerCase());
+                            (article.excerpt || "").toLowerCase().includes(searchQuery.toLowerCase());
 
       return matchesCategory && matchesSearch;
     });
@@ -185,7 +127,7 @@ class Blog extends React.Component {
                           to={`/blog/${featuredArticle.id}`}
                           tag={Link}
                         >
-                          Read full article/ More Info Comming Soon. 
+                          Read full article
                         </Button>
                       </CardBody>
                     </Card>

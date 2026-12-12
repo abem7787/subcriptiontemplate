@@ -1,7 +1,6 @@
-
 import React from "react";
+import { Link } from "react-router-dom";
 
-// reactstrap components
 import {
   Button,
   NavItem,
@@ -10,111 +9,76 @@ import {
   Container,
   Row,
   Col,
-  UncontrolledTooltip,
 } from "reactstrap";
+import { whatsappLink } from "config/contact";
+import { EMAIL, PHONE_DISPLAY, PHONE_E164, SLOGAN } from "data/site";
 
 class CardsFooter extends React.Component {
   render() {
     return (
       <>
         <footer className="footer has-cards">
-       
           <Container>
             <Row className="row-grid align-items-center my-md">
               <Col lg="6">
                 <h3 className="text-primary font-weight-light mb-2">
-                  Thank you for supporting us!
+                  Right Angle Tech LLC
                 </h3>
                 <h4 className="mb-0 font-weight-light">
-                  Let's get in touch on any of these platforms.
+                  {SLOGAN} Call, email, or message us on WhatsApp.
                 </h4>
               </Col>
               <Col className="text-lg-center btn-wrapper" lg="6">
                 <Button
                   className="btn-icon-only rounded-circle"
-                  color="twitter"
-                 
-                  id="tooltip475038074"
+                  color="success"
+                  href={whatsappLink(
+                    "Hello Right Angle Tech, I would like to discuss a project."
+                  )}
                   target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="WhatsApp"
                 >
                   <span className="btn-inner--icon">
-                    <i className="fa fa-twitter" />
+                    <i className="fa fa-whatsapp" />
                   </span>
                 </Button>
-                <UncontrolledTooltip delay={0} target="tooltip475038074">
-                  Follow us
-                </UncontrolledTooltip>
                 <Button
                   className="btn-icon-only rounded-circle ml-1"
-                  color="facebook"
-          
-                  id="tooltip837440414"
-                  target="_blank"
+                  color="default"
+                  href={`tel:${PHONE_E164}`}
+                  aria-label={`Call ${PHONE_DISPLAY}`}
                 >
                   <span className="btn-inner--icon">
-                    <i className="fa fa-facebook-square" />
+                    <i className="fa fa-phone" />
                   </span>
                 </Button>
-                <UncontrolledTooltip delay={0} target="tooltip837440414">
-                  Like us
-                </UncontrolledTooltip>
                 <Button
                   className="btn-icon-only rounded-circle ml-1"
-                  color="dribbble"
-             
-                  id="tooltip829810202"
-                  target="_blank"
+                  color="default"
+                  href={`mailto:${EMAIL}`}
+                  aria-label="Email"
                 >
                   <span className="btn-inner--icon">
-                    <i className="fa fa-dribbble" />
+                    <i className="fa fa-envelope" />
                   </span>
                 </Button>
-                <UncontrolledTooltip delay={0} target="tooltip829810202">
-                  Follow us
-                </UncontrolledTooltip>
-                <Button
-                  className="btn-icon-only rounded-circle ml-1"
-                  color="github"
-               
-                  id="tooltip495507257"
-                  target="_blank"
-                >
-                  <span className="btn-inner--icon">
-                    <i className="fa fa-github" />
-                  </span>
-                </Button>
-                <UncontrolledTooltip delay={0} target="tooltip495507257">
-                  Star on Github
-                </UncontrolledTooltip>
               </Col>
             </Row>
             <hr />
             <Row className="align-items-center justify-content-md-between">
-           
-             <Col md="6">
+              <Col md="6">
                 <Nav className="nav-footer justify-content-end">
-          
                   <NavItem>
-                    <NavLink
-                      // href="https://www.creative-tim.com/presentation?ref=adsr-footer"
-                      // target="_blank"
-                    >
-                      About Us
-                    </NavLink>
+                    <NavLink href="/#about">About</NavLink>
                   </NavItem>
                   <NavItem>
-                    <NavLink
-                    
-                    >
+                    <NavLink tag={Link} to="/blog">
                       Blog
                     </NavLink>
                   </NavItem>
                   <NavItem>
-                    <NavLink
-                   
-                    >
-                      MIT License
-                    </NavLink>
+                    <NavLink href="/#contact">Contact</NavLink>
                   </NavItem>
                 </Nav>
               </Col>

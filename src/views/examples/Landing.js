@@ -3,7 +3,8 @@ import React from "react";
 import classnames from "classnames";
 import { Link } from "react-router-dom";
 import TextToSpeech from "./TextToSpeech"
-import emailjs from "@emailjs/browser";
+import { campaignLabel, readCampaign } from "utils/campaign";
+import { sendInquiry, trackLead } from "utils/sendInquiry";
 
 
 
@@ -32,59 +33,55 @@ import CardsFooter from "components/Footers/CardsFooter.js";
 import Download from "../IndexSections/Download.js";
 import Products from "../IndexSections/Products.js";
 import WhatsAppButton from "components/WhatsAppButton.js";
+import { FaqSection } from "components/MarketingSections";
+import GrokMarketingAgent from "components/GrokMarketingAgent";
 import { whatsappLink } from "config/contact";
+import { SERVICES, SLOGAN } from "data/site";
 
 class Landing extends React.Component {
   state = {
     name: "",
     email: "",
-    message: ""
+    service: "",
+    message: "",
+    companyWebsite: ""
   };
   componentDidMount() {
+    readCampaign();
     document.documentElement.scrollTop = 0;
     document.scrollingElement.scrollTop = 0;
     this.refs.main.scrollTop = 0;
 
-    if (window.location.hash === "#products") {
-      const productsSection = document.getElementById("products");
-      if (productsSection) {
-        productsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    const hash = window.location.hash.replace("#", "");
+    if (hash) {
+      const section = document.getElementById(hash);
+      if (section) {
+        section.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     }
   }
 
   handleSendMessage = async () => {
-    const { name, email, message } = this.state;
+    const { name, email, message, service, companyWebsite } = this.state;
+
+    if (companyWebsite) {
+      this.setState({ name: "", email: "", service: "", message: "", companyWebsite: "" });
+      return;
+    }
     
     if (!name || !email || !message) {
       alert("Please fill in all fields.");
       return;
     }
 
-    // These IDs come from your EmailJS dashboard
-    const SERVICE_ID = "service_oye8ims"; 
-    const TEMPLATE_ID = "template_qkp6rlv"; 
-    const PUBLIC_KEY = "XuGin8W23JakIwEdw"; // Updated with user's key
-
-    const templateParams = {
-      from_name: name,
-      from_email: email,
-      message: message,
-      to_email: "rightangletechbusinesssolution@gmail.com"
-    };
+    const serviceLine = service ? `Service of interest: ${service}\n\n` : "";
+    const composed = `${serviceLine}Campaign: ${campaignLabel(readCampaign())}\n\n${message}`;
 
     try {
-      const result = await emailjs.send(
-        SERVICE_ID,
-        TEMPLATE_ID,
-        templateParams,
-        PUBLIC_KEY
-      );
-
-      if (result.status === 200) {
-        alert("Message sent successfully!");
-        this.setState({ name: "", email: "", message: "" });
-      }
+      await sendInquiry({ name, email, message: composed });
+      trackLead(service || "contact-form");
+      alert("Message sent successfully!");
+      this.setState({ name: "", email: "", service: "", message: "", companyWebsite: "" });
     } catch (error) {
       console.error("EmailJS Error:", error);
       alert("An error occurred. Make sure you've added your EmailJS keys to the code.");
@@ -121,13 +118,13 @@ class Landing extends React.Component {
                     <Container className="container-lg">
                       <Row lg="2">
                         <Col className="mb-5 mb-md-5" md="6">
-                          <h7 className="display-3 text-white" style={{ fontSize: '2.00rem' }}>
-                            Right Angle Technologies: Enterprise-Grade Software and AI Solutions.
-                            {/* <span>— Featuring Practical, Ready-to-Use Examples</span> */}
-                          </h7>
+                          <h1 className="display-3 text-white" style={{ fontSize: '2.00rem' }}>
+                            Build a one-person company from home, or run a larger company with less overhead.
+                          </h1>
+                          <p className="text-white font-weight-bold mb-2">{SLOGAN}</p>
 
                           <p className="lead text-white">
-                            Architect, build, and scale high-performance digital platforms that drive business transformation. Our full-stack expertise delivers custom web, mobile, and A.I.-powered applications with measurable ROI.
+                            Right Angle Tech LLC sets up AI software automation, including Grok, for solo entrepreneurs and large teams. Sell, follow up, and operate with fewer people in the loop.
                           </p>
                           <div className="btn-wrapper">
                             {/* <Button
@@ -174,6 +171,21 @@ class Landing extends React.Component {
                                 Order on WhatsApp
                               </span>
                             </Button>
+                            <Button
+                              className="btn-icon ml-2"
+                              color="primary"
+                              href="#grok-agent"
+                              onClick={(event) => {
+                                const section = document.getElementById("grok-agent");
+                                if (!section) return;
+                                event.preventDefault();
+                                section.scrollIntoView({ behavior: "smooth", block: "start" });
+                              }}
+                            >
+                              <span className="nav-link-inner--text ml-1">
+                                Get a Grok plan
+                              </span>
+                            </Button>
 
 
 
@@ -196,10 +208,10 @@ class Landing extends React.Component {
                           <Card className="card-lift--hover shadow border-0">
                             <Link to="/">
                               <video
-                                autoPlay
                                 loop
                                 controls
                                 playsInline
+                                preload="metadata"
                                 className="img-fluid"
                                 style={{ width: '100%', borderRadius: 'inherit' }}
                               >
@@ -237,6 +249,8 @@ class Landing extends React.Component {
             </section>
 
           </div>
+
+          <GrokMarketingAgent />
 
           <Products />
 
@@ -347,7 +361,7 @@ class Landing extends React.Component {
 
 
           </section>
-          <section className="section bg-secondary">
+          <section id="about" className="section bg-secondary" style={{ scrollMarginTop: "6rem" }}>
             <Container>
               <Row className="row-grid align-items-center">
                 <Col md="6">
@@ -507,10 +521,9 @@ class Landing extends React.Component {
               {/* Process Section */}
               <Row className="text-center justify-content-center">
                 <Col lg="10">
-                  <h2 className="display-3 text-white">Create a Project Plan</h2>
+                  <h2 className="display-3 text-white">A plan, then the automation</h2>
                   <p className="lead text-white">
-                    Develop a detailed project plan outlining the tasks, milestones, timelines, and dependencies.
-                    Break down the project into manageable phases or iterations to facilitate execution and tracking.
+                    Start with the work one person still does by hand. Decide what Grok and the software should handle, then build the inquiry path that turns an ad click into a conversation.
                   </p>
                 </Col>
               </Row>
@@ -524,7 +537,7 @@ class Landing extends React.Component {
                   </div>
                   <h5 className="text-white text-center">Discovery</h5>
                   <p className="text-white mt-2 text-center">
-                    Comprehensive requirements analysis and solution architecture planning.
+                    Name the daily work a founder or a large team still does by hand.
                   </p>
                 </Col>
 
@@ -535,7 +548,7 @@ class Landing extends React.Component {
                   </div>
                   <h5 className="text-white text-center">Design</h5>
                   <p className="text-white mt-2 text-center">
-                    UX/UI design, technical specifications, and architecture diagrams.
+                    Decide what the software and Grok should do, and what stays with a person.
                   </p>
                 </Col>
 
@@ -546,7 +559,7 @@ class Landing extends React.Component {
                   </div>
                   <h5 className="text-white text-center">Development</h5>
                   <p className="text-white mt-2 text-center">
-                    Agile sprints with continuous integration and quality assurance.
+                    Build the automation, the landing page, and the path that captures the lead.
                   </p>
                 </Col>
               </Row>
@@ -613,15 +626,16 @@ class Landing extends React.Component {
               </svg>
             </div>
           </section>
-          <section className="section section-lg pt-lg-0 section-contact-us">
+          <FaqSection />
+          <section id="contact" className="section section-lg pt-lg-0 section-contact-us" style={{ scrollMarginTop: "6rem" }}>
             <Container>
               <Row>
 
                 <Card >
                   <CardBody className="p-lg-5">
-                    <h4 className="mb-1">Want to work with us?</h4>
+                    <h2 className="h4 mb-1">Want to work with us?</h2>
                     <p className="mt-0">
-                      Your project is very important to us.
+                      Tell us whether you are a solo founder or a larger team, and which work should take less overhead.
                     </p>
                     <FormGroup
                       className={classnames("mt-5", {
@@ -673,6 +687,35 @@ class Landing extends React.Component {
                         />
                       </InputGroup>
                     </FormGroup>
+                    <FormGroup>
+                      <Input
+                        type="select"
+                        value={this.state.service}
+                        onChange={(e) => this.setState({ service: e.target.value })}
+                      >
+                        <option value="">Service of interest (optional)</option>
+                        {SERVICES.map((item) => (
+                          <option key={item.id} value={item.name}>
+                            {item.name}
+                          </option>
+                        ))}
+                      </Input>
+                    </FormGroup>
+                    <div
+                      style={{ position: "absolute", left: "-10000px", height: 0, overflow: "hidden" }}
+                      aria-hidden="true"
+                    >
+                      <label htmlFor="company-website">Company website</label>
+                      <input
+                        id="company-website"
+                        name="company_website"
+                        type="text"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={this.state.companyWebsite}
+                        onChange={(e) => this.setState({ companyWebsite: e.target.value })}
+                      />
+                    </div>
                     <FormGroup className="mb-4">
                       <Input
                         className="form-control-alternative"
@@ -711,7 +754,7 @@ class Landing extends React.Component {
           <Download />
         </main>
         <WhatsAppButton />
-        {/* <CardsFooter /> */}
+        <CardsFooter />
       </>
     );
   }

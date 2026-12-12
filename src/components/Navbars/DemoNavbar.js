@@ -136,6 +136,26 @@ class DemoNavbar extends React.Component {
                       <span className="nav-link-inner--text ml-1">Products</span>
                     </Button>
                     <Button
+                      className="btn-neutral btn-icon mr-2"
+                      color="primary"
+                      href="/#contact"
+                      onClick={(e) => {
+                        const contactSection = document.getElementById("contact");
+                        if (contactSection) {
+                          e.preventDefault();
+                          contactSection.scrollIntoView({
+                            behavior: "smooth",
+                            block: "start",
+                          });
+                        }
+                      }}
+                    >
+                      <span className="btn-inner--icon">
+                        <i className="fa fa-paper-plane mr-2" />
+                      </span>
+                      <span className="nav-link-inner--text ml-1">Contact</span>
+                    </Button>
+                    <Button
                       className="btn-neutral btn-icon"
                       color="primary"
                       tag={Link}

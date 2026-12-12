@@ -5,6 +5,7 @@ import "assets/vendor/nucleo/css/nucleo.css";
 import "assets/vendor/font-awesome/css/font-awesome.min.css";
 import "assets/scss/argon-design-system-react.scss?v1.1.0";
 import Landing from "views/examples/Landing.js";
+import DocumentHead from "components/DocumentHead.js";
 import Login from "views/examples/Login.js";
 import Blog from  "./views/examples/blog.js"
 import ArticlePage from "./views/examples/ArticlePage.js";
@@ -37,12 +38,13 @@ function App() {
   console.log(selectedPlan)
   return (
     <BrowserRouter>
+      <DocumentHead />
       <Routes>
         <Route path="/login-page" element={<Login />} />
         <Route path="/profile-page" element={<Profile />} />
         <Route path="/register-page" element={<Register />} />
         <Route path="/blog" element={<Blog/>} />
-         <Route path="blog/:id" element={<ArticlePage/>} />
+         <Route path="/blog/:id" element={<ArticlePage/>} />
       
 
         <Route path="/" element={<Landing />} />
