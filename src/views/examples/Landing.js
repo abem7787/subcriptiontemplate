@@ -33,10 +33,10 @@ import CardsFooter from "components/Footers/CardsFooter.js";
 import Download from "../IndexSections/Download.js";
 import Products from "../IndexSections/Products.js";
 import WhatsAppButton from "components/WhatsAppButton.js";
-import { FaqSection } from "components/MarketingSections";
+import { FaqSection, XProfileSection } from "components/MarketingSections";
 import GrokMarketingAgent from "components/GrokMarketingAgent";
 import { whatsappLink } from "config/contact";
-import { SERVICES, SLOGAN } from "data/site";
+import { SERVICES, SLOGAN, X_HANDLE, X_PROFILE_URL } from "data/site";
 
 class Landing extends React.Component {
   state = {
@@ -124,7 +124,7 @@ class Landing extends React.Component {
                           <p className="text-white font-weight-bold mb-2">{SLOGAN}</p>
 
                           <p className="lead text-white">
-                            Right Angle Tech LLC sets up AI software automation, including Grok, for solo entrepreneurs and large teams. Sell, follow up, and operate with fewer people in the loop.
+                            Right Angle Tech LLC sets up Grok prompts so a solo founder or a larger team can manage marketing and business logistics with fewer people in the loop.
                           </p>
                           <div className="btn-wrapper">
                             {/* <Button
@@ -169,6 +169,25 @@ class Landing extends React.Component {
                               </span>
                               <span className="nav-link-inner--text ml-1">
                                 Order on WhatsApp
+                              </span>
+                            </Button>
+                            <Button
+                              className="btn-icon ml-2"
+                              color="default"
+                              href={X_PROFILE_URL}
+                              target="_blank"
+                              rel="me noopener noreferrer"
+                              style={{
+                                backgroundColor: "transparent",
+                                color: "white",
+                                border: "1px solid white",
+                              }}
+                            >
+                              <span className="btn-inner--icon">
+                                <i className="fab fa-x-twitter mr-2" />
+                              </span>
+                              <span className="nav-link-inner--text ml-1">
+                                {X_HANDLE} on X
                               </span>
                             </Button>
                             <Button
@@ -627,6 +646,7 @@ class Landing extends React.Component {
             </div>
           </section>
           <FaqSection />
+          <XProfileSection />
           <section id="contact" className="section section-lg pt-lg-0 section-contact-us" style={{ scrollMarginTop: "6rem" }}>
             <Container>
               <Row>

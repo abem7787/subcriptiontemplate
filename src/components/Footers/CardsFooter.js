@@ -11,7 +11,14 @@ import {
   Col,
 } from "reactstrap";
 import { whatsappLink } from "config/contact";
-import { EMAIL, PHONE_DISPLAY, PHONE_E164, SLOGAN } from "data/site";
+import {
+  EMAIL,
+  PHONE_DISPLAY,
+  PHONE_E164,
+  SLOGAN,
+  X_HANDLE,
+  X_PROFILE_URL,
+} from "data/site";
 
 class CardsFooter extends React.Component {
   render() {
@@ -63,6 +70,18 @@ class CardsFooter extends React.Component {
                     <i className="fa fa-envelope" />
                   </span>
                 </Button>
+                <Button
+                  className="btn-icon-only rounded-circle ml-1"
+                  color="default"
+                  href={X_PROFILE_URL}
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                  aria-label={`${X_HANDLE} on X`}
+                >
+                  <span className="btn-inner--icon">
+                    <i className="fab fa-x-twitter" />
+                  </span>
+                </Button>
               </Col>
             </Row>
             <hr />
@@ -79,6 +98,15 @@ class CardsFooter extends React.Component {
                   </NavItem>
                   <NavItem>
                     <NavLink href="/#contact">Contact</NavLink>
+                  </NavItem>
+                  <NavItem>
+                    <NavLink
+                      href={X_PROFILE_URL}
+                      target="_blank"
+                      rel="me noopener noreferrer"
+                    >
+                      {X_HANDLE}
+                    </NavLink>
                   </NavItem>
                 </Nav>
               </Col>

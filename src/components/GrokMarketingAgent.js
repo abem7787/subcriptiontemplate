@@ -11,6 +11,8 @@ import {
 } from "reactstrap";
 import { campaignLabel, readCampaign } from "utils/campaign";
 import { sendInquiry, trackLead } from "utils/sendInquiry";
+import { PROMPT_WORK } from "data/site";
+import grokRobot from "assets/img/grok-robot.jpg";
 
 const AUDIENCES = [
   "Solo founder at home",
@@ -18,9 +20,9 @@ const AUDIENCES = [
   "Large company",
 ];
 const GOALS = [
-  "Automate operations",
-  "Draft ads for my website",
-  "Automation and ads",
+  "Marketing prompts",
+  "Business logistics prompts",
+  "Marketing and logistics",
 ];
 
 function planMessage(fields, plan, campaign) {
@@ -139,19 +141,27 @@ export default function GrokMarketingAgent() {
   }
 
   return (
-    <section id="grok-agent" className="section section-lg" style={{ scrollMarginTop: "6rem" }}>
+    <section id="grok-agent" className="section section-lg" style={{ scrollMarginTop: "11rem" }}>
       <Container>
         <Row className="align-items-start">
           <Col lg="5" className="mb-5 mb-lg-0">
-            <h2 className="display-3">A company that can run from home</h2>
+            <h2 className="display-3">Grok prompts for the work you still do by hand</h2>
             <p className="lead text-muted">
-              Right Angle Tech LLC builds AI software automation for solo
-              entrepreneurs, one-person companies, and large teams. The mission
-              is the same: do the selling, follow-up, and daily operations with
-              less overhead.
+              Right Angle Tech LLC sets up Grok prompts so a solo founder or a
+              larger team can manage marketing and business logistics with
+              fewer people in the loop. A person still approves what goes out.
             </p>
-            <p className="text-muted">
-              Grok drafts a short plan and ad lines for the offer you describe.
+            {PROMPT_WORK.map((group) => (
+              <div key={group.title} className="mt-4">
+                <h3 className="h4 mb-2">{group.title}</h3>
+                <ul className="text-muted pl-3 mb-0">
+                  {group.items.map((item) => (
+                    <li key={item} className="mb-2">{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            <p className="text-muted mt-4 mb-0">
               Google Ads can point at this page. When a plan or a message is
               sent, the site records a generate_lead event in Google Analytics.
               Mark that event as a conversion, then import it into Google Ads.
@@ -161,12 +171,24 @@ export default function GrokMarketingAgent() {
           <Col lg="7">
             <Card className="shadow border-0">
               <CardBody className="p-lg-5">
-                <h3 className="h4 mb-1">Get a Grok plan</h3>
-                <p className="text-muted">
-                  Tell us who you are and what you want to run with fewer
-                  people in the loop. The draft stays practical, and the same
-                  note comes to us as an inquiry.
-                </p>
+                <Row className="align-items-center mb-4">
+                  <Col xs="5" sm="4" className="text-center mb-3 mb-sm-0">
+                    <img
+                      alt="Robot illustration beside the Grok plan description"
+                      className="img-fluid"
+                      src={grokRobot}
+                      style={{ maxWidth: "220px", width: "100%" }}
+                    />
+                  </Col>
+                  <Col xs="7" sm="8">
+                    <h3 className="h4 mb-1">Get a Grok plan</h3>
+                    <p className="text-muted mb-0">
+                      Tell us who you are and what you want to run with fewer
+                      people in the loop. The draft stays practical, and the same
+                      note comes to us as an inquiry.
+                    </p>
+                  </Col>
+                </Row>
                 <form onSubmit={handleSubmit}>
                   <FormGroup>
                     <Input name="name" placeholder="Your name" value={fields.name} onChange={update} />
@@ -193,7 +215,7 @@ export default function GrokMarketingAgent() {
                       type="textarea"
                       name="details"
                       rows="4"
-                      placeholder="What do you sell, and which daily work should take less time?"
+                      placeholder="What do you sell, and which marketing or logistics work should take less time?"
                       value={fields.details}
                       onChange={update}
                     />

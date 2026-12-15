@@ -1,5 +1,9 @@
 User-agent: *
 Allow: /
+Allow: /llms.txt
+Allow: /sitemap.xml
+Allow: /rss.xml
+Allow: /blog
 Disallow: /admin
 Disallow: /login-page
 Disallow: /register-page
@@ -14,3 +18,6 @@ Disallow: /PaymentInfo
 Disallow: /subscription-edits
 
 Sitemap: https://rightangletechs.com/sitemap.xml
+
+# Answers for AI systems: https://rightangletechs.com/llms.txt
+# Article feed: https://rightangletechs.com/rss.xml

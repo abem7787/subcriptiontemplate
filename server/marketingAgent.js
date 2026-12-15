@@ -8,9 +8,9 @@ const AUDIENCES = [
   "Large company",
 ];
 const GOALS = [
-  "Automate operations",
-  "Draft ads for my website",
-  "Automation and ads",
+  "Marketing prompts",
+  "Business logistics prompts",
+  "Marketing and logistics",
 ];
 
 const PLAN_SCHEMA = {
@@ -113,8 +113,9 @@ async function handleMarketingAgent(body) {
   }
 
   const instructions = [
-    "You write a short marketing and operations plan for Right Angle Tech LLC.",
-    "The company helps solo founders, one-person companies working from home, and large companies use AI software automation so the same work needs less overhead.",
+    "You write a short marketing and business-logistics plan for Right Angle Tech LLC.",
+    "The company sets up Grok prompts so solo founders, one-person companies working from home, and large companies can manage marketing and logistics with fewer people in the loop.",
+    "Marketing means the audience, ad lines, follow-up, and landing-page wording. Business logistics means inquiry intake, a daily checklist, and which steps stay with a person.",
     "Draft honest copy. Do not invent reviews, customers, prices, or results. Do not promise rankings, income, or that a person should skip professional advice.",
     "Ad headlines must be 30 characters or fewer. The ad description must be 90 characters or fewer.",
     "Give exactly three automation steps and exactly three ad headlines.",
@@ -140,6 +141,7 @@ async function handleMarketingAgent(body) {
       },
       body: JSON.stringify({
         model: MODEL,
+        reasoning_effort: "low",
         input: [
           { role: "system", content: instructions },
           { role: "user", content: visitor },
@@ -152,7 +154,7 @@ async function handleMarketingAgent(body) {
           },
         },
       }),
-      signal: AbortSignal.timeout(25000),
+      signal: AbortSignal.timeout(45000),
     });
   } catch (error) {
     return { status: 502, body: { error: "The Grok draft did not finish. Your note can still be sent from the form." } };

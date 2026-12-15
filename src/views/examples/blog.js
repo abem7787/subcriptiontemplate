@@ -26,6 +26,7 @@ import DemoNavbar from "components/Navbars/DemoNavbar.js";
 import CardsFooter from "components/Footers/CardsFooter.js";
 import WhatsAppButton from "components/WhatsAppButton.js";
 import { articles as articleData } from "data/articles";
+import PostOnX from "components/PostOnX";
 
 class Blog extends React.Component {
   state = {
@@ -122,13 +123,14 @@ class Blog extends React.Component {
                           {featuredArticle.date}
                         </Badge>
                         <Button
-                          className="mt-4"
+                          className="mt-4 mr-2"
                           color="primary"
                           to={`/blog/${featuredArticle.id}`}
                           tag={Link}
                         >
                           Read full article
                         </Button>
+                        <PostOnX article={featuredArticle} className="mt-4" />
                       </CardBody>
                     </Card>
                   </Col>
@@ -193,13 +195,14 @@ class Blog extends React.Component {
                             <CardTitle tag="h5">{article.title}</CardTitle>
                             <CardText>{article.excerpt}</CardText>
                             <Button
-                              className="mt-2"
+                              className="mt-2 mr-2"
                               color="info"
                               to={`/blog/${article.id}`}
                               tag={Link}
                             >
                               Read More
                             </Button>
+                            <PostOnX article={article} className="mt-2" />
                           </CardBody>
                         </Card>
                       </Col>

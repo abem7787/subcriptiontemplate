@@ -14,6 +14,7 @@ import {
 } from "reactstrap";
 import image from "../../assets/img/brand/rightangletech.png"
 import { whatsappLink } from "../../config/contact";
+import { X_HANDLE, X_PROFILE_URL } from "data/site";
 
 class DemoNavbar extends React.Component {
   componentDidMount() {
@@ -114,6 +115,18 @@ class DemoNavbar extends React.Component {
                       <span className="nav-link-inner--text ml-1">Email</span>
                     </Button>
 
+                    <Button
+                      className="btn-neutral btn-icon mr-2"
+                      color="default"
+                      href={X_PROFILE_URL}
+                      target="_blank"
+                      rel="me noopener noreferrer"
+                    >
+                      <span className="btn-inner--icon">
+                        <i className="fab fa-x-twitter mr-2" />
+                      </span>
+                      <span className="nav-link-inner--text ml-1">{X_HANDLE}</span>
+                    </Button>
                     <Button
                       className="btn-neutral btn-icon mr-2"
                       color="primary"

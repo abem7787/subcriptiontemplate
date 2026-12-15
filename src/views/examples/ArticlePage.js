@@ -14,6 +14,8 @@ import {
 import DemoNavbar from "components/Navbars/DemoNavbar.js";
 import CardsFooter from "components/Footers/CardsFooter.js";
 import WhatsAppButton from "components/WhatsAppButton.js";
+import PostOnX from "components/PostOnX";
+import { X_HANDLE, X_PROFILE_URL } from "data/site";
 import { getArticle } from "data/articles";
 
 const ArticlePage = () => {
@@ -46,7 +48,16 @@ const ArticlePage = () => {
                   <Badge color="info" pill className="mb-2">
                     {article.category}
                   </Badge>
-                  <p className="text-muted small">{article.date}</p>
+                  <p className="text-muted small mb-1">{article.date}</p>
+                  <p className="small mb-3">
+                    <a
+                      href={X_PROFILE_URL}
+                      target="_blank"
+                      rel="me noopener noreferrer"
+                    >
+                      {X_HANDLE}
+                    </a>
+                  </p>
                   <CardTitle tag="h1" className="h2">
                     {article.title}
                   </CardTitle>
@@ -71,9 +82,15 @@ const ArticlePage = () => {
                   ) : (
                     <CardText>{article.content}</CardText>
                   )}
-                  <Button color="primary" tag={Link} to="/blog">
-                    Back to Blog
-                  </Button>
+                  <div className="mt-2">
+                    <Button color="primary" tag={Link} to="/blog" className="mr-2 mb-2">
+                      Back to Blog
+                    </Button>
+                    <PostOnX article={article} className="mb-2" />
+                    <p className="text-muted small mt-2 mb-0">
+                      Opens X with this article ready to post. Sign in as {X_HANDLE} to publish it on that account.
+                    </p>
+                  </div>
                 </CardBody>
               </Card>
             </Col>

@@ -1,13 +1,18 @@
 import { useLayoutEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { getArticle } from "data/articles";
+import { articlePlainText, articles, getArticle } from "data/articles";
 import {
+  BLOG_DESCRIPTION,
   HOME_DESCRIPTION,
   HOME_TITLE,
   LEGAL_NAME,
   OG_IMAGE,
+  OG_IMAGE_ALT,
+  OG_IMAGE_HEIGHT,
+  OG_IMAGE_WIDTH,
   SITE_NAME,
   SITE_URL,
+  X_HANDLE,
   absoluteUrl,
   baseStructuredData,
   faqStructuredData,
@@ -48,6 +53,11 @@ function upsertCanonical(href) {
   element.setAttribute("href", href);
 }
 
+function removeMeta(attribute, key) {
+  const element = document.head.querySelector(`meta[${attribute}="${key}"]`);
+  if (element) element.remove();
+}
+
 function upsertJsonLd(id, data) {
   let element = document.getElementById(id);
   if (!data) {
@@ -63,21 +73,34 @@ function upsertJsonLd(id, data) {
   element.textContent = JSON.stringify(data);
 }
 
-function articleStructuredData(article, url) {
+function breadcrumbList(items) {
   return {
-    "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}
+
+function blogPosting(article, url) {
+  return {
+    "@type": "BlogPosting",
     headline: article.title,
     description: article.description,
+    articleBody: articlePlainText(article),
     datePublished: article.isoDate,
     dateModified: article.isoDate,
+    inLanguage: "en",
     articleSection: article.category,
-    mainEntityOfPage: url,
-    author: {
-      "@type": "Organization",
-      name: LEGAL_NAME,
-      url: `${SITE_URL}/`,
+    url,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": url,
     },
+    author: { "@id": `${SITE_URL}/#organization` },
     publisher: {
       "@type": "Organization",
       name: LEGAL_NAME,
@@ -85,9 +108,60 @@ function articleStructuredData(article, url) {
       logo: {
         "@type": "ImageObject",
         url: OG_IMAGE,
+        width: OG_IMAGE_WIDTH,
+        height: OG_IMAGE_HEIGHT,
       },
     },
-    image: OG_IMAGE,
+    image: {
+      "@type": "ImageObject",
+      url: OG_IMAGE,
+      width: OG_IMAGE_WIDTH,
+      height: OG_IMAGE_HEIGHT,
+    },
+    isPartOf: { "@id": `${SITE_URL}/blog#blog` },
+  };
+}
+
+function articleStructuredData(article, url) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      breadcrumbList([
+        { name: "Home", url: `${SITE_URL}/` },
+        { name: "Blog", url: absoluteUrl("/blog") },
+        { name: article.title, url },
+      ]),
+      blogPosting(article, url),
+    ],
+  };
+}
+
+function blogStructuredData() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      breadcrumbList([
+        { name: "Home", url: `${SITE_URL}/` },
+        { name: "Blog", url: absoluteUrl("/blog") },
+      ]),
+      {
+        "@type": "Blog",
+        "@id": `${SITE_URL}/blog#blog`,
+        name: "Right Angle Insights",
+        description: BLOG_DESCRIPTION,
+        url: absoluteUrl("/blog"),
+        inLanguage: "en",
+        publisher: { "@id": `${SITE_URL}/#organization` },
+        blogPost: articles.map((article) => ({
+          "@type": "BlogPosting",
+          headline: article.title,
+          description: article.description,
+          datePublished: article.isoDate,
+          url: absoluteUrl(`/blog/${article.id}`),
+          author: { "@id": `${SITE_URL}/#organization` },
+        })),
+      },
+    ],
   };
 }
 
@@ -131,6 +205,8 @@ function resolveMeta(pathname) {
       canonical: url,
       robots: "index, follow",
       type: "article",
+      publishedTime: article.isoDate,
+      section: article.category,
       jsonLd: baseStructuredData(),
       pageJsonLd: articleStructuredData(article, url),
     };
@@ -139,13 +215,12 @@ function resolveMeta(pathname) {
   if (path === "/blog") {
     return {
       title: `Insights | ${SITE_NAME}`,
-      description:
-        "Articles from Right Angle Tech LLC on software, applied machine learning, and practical technology decisions for businesses.",
+      description: BLOG_DESCRIPTION,
       canonical: absoluteUrl("/blog"),
       robots: "index, follow",
       type: "website",
       jsonLd: baseStructuredData(),
-      pageJsonLd: null,
+      pageJsonLd: blogStructuredData(),
     };
   }
 
@@ -175,10 +250,26 @@ export default function DocumentHead() {
     upsertMeta("property", "og:description", meta.description);
     upsertMeta("property", "og:url", meta.canonical);
     upsertMeta("property", "og:image", OG_IMAGE);
+    upsertMeta("property", "og:locale", "en_US");
+    upsertMeta("property", "og:image:alt", OG_IMAGE_ALT);
+    upsertMeta("property", "og:image:width", String(OG_IMAGE_WIDTH));
+    upsertMeta("property", "og:image:height", String(OG_IMAGE_HEIGHT));
     upsertMeta("name", "twitter:card", "summary_large_image");
+    upsertMeta("name", "twitter:site", X_HANDLE);
+    upsertMeta("name", "twitter:creator", X_HANDLE);
     upsertMeta("name", "twitter:title", meta.title);
     upsertMeta("name", "twitter:description", meta.description);
     upsertMeta("name", "twitter:image", OG_IMAGE);
+    upsertMeta("name", "twitter:image:alt", OG_IMAGE_ALT);
+    if (meta.publishedTime) {
+      upsertMeta("property", "article:published_time", meta.publishedTime);
+      upsertMeta("property", "article:modified_time", meta.publishedTime);
+      upsertMeta("property", "article:section", meta.section || "");
+    } else {
+      removeMeta("property", "article:published_time");
+      removeMeta("property", "article:modified_time");
+      removeMeta("property", "article:section");
+    }
     upsertJsonLd("rat-jsonld", meta.jsonLd);
     upsertJsonLd("rat-jsonld-page", meta.pageJsonLd);
   }, [pathname]);

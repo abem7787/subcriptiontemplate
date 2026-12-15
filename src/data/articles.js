@@ -134,3 +134,26 @@ export function getArticle(id) {
   const numericId = parseInt(id, 10);
   return articles.find((article) => article.id === numericId);
 }
+
+export function sectionText(section) {
+  if (!section) return "";
+  if (typeof section.text === "string") return section.text;
+  if (section.text && typeof section.text.text === "string") return section.text.text;
+  return "";
+}
+
+export function articlePlainText(article) {
+  if (!article) return "";
+  if (!Array.isArray(article.content)) {
+    return typeof article.content === "string" ? article.content : "";
+  }
+  return article.content
+    .map((section) => {
+      const body = sectionText(section).trim();
+      const subtitle = section.subtitle ? String(section.subtitle).trim() : "";
+      if (subtitle && body) return `${subtitle}\n${body}`;
+      return subtitle || body;
+    })
+    .filter(Boolean)
+    .join("\n\n");
+}
